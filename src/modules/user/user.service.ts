@@ -16,14 +16,7 @@ export class UsersService implements OnModuleInit {
   }
 
   async create(createUserDto: CreateUserDto): Promise<UserDocument> {
-    console.log(`Creating user: ${JSON.stringify(createUserDto)}`)
-    const doc = {
-      _id: new Types.ObjectId(),
-      ...createUserDto
-    }
-    const createdUser = new this.userModel(doc)
-
-    console.log(`Created user: ${JSON.stringify(createdUser)}`)
+    const createdUser = new this.userModel({ _id: new Types.ObjectId(), ...createUserDto })
 
     return createdUser.save()
   }
