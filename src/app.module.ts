@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common'
 import { MongooseModule } from '@nestjs/mongoose'
 import { UsersModule } from './modules/user/user.module'
-import { ExpensesModule } from './modules/expense/expense.module'
 import { AuthModule } from './modules/auth/auth.module'
 import { ConfigModule, ConfigService } from '@nestjs/config'
+import { TransactionModule } from './modules/transaction/transaction.module'
 
 @Module({
   imports: [
@@ -19,7 +19,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config'
     }),
     AuthModule,
     UsersModule,
-    ExpensesModule
+    TransactionModule
   ]
 })
 export class AppModule {}
