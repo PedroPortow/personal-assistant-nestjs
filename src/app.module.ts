@@ -4,6 +4,7 @@ import { UsersModule } from './modules/user/user.module'
 import { AuthModule } from './modules/auth/auth.module'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TransactionModule } from './modules/transaction/transaction.module'
+import { ChatModule } from './modules/chat/chat.module'
 
 @Module({
   imports: [
@@ -19,7 +20,8 @@ import { TransactionModule } from './modules/transaction/transaction.module'
     }),
     AuthModule,
     UsersModule,
-    TransactionModule
+    TransactionModule,
+    ChatModule
   ]
 })
 export class AppModule {}
