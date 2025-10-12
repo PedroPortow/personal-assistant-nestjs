@@ -20,6 +20,16 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@core/*": ["./src/modules/core/*"],
+      "@modules/*": ["./src/modules/*"],
+      "@auth/*": ["./src/modules/auth/*"],
+      "@chat/*": ["./src/modules/chat/*"],
+      "@transaction/*": ["./src/modules/transaction/*"],
+      "@user/*": ["./src/modules/user/*"],
+      "@llm/*": ["./src/modules/llm/*"],
+      "@agent/*": ["./src/modules/agent/*"],
+    }
   }
 }

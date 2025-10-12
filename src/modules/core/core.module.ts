@@ -15,7 +15,7 @@ import { ErrorInterceptor } from './interceptors/error.interceptor.js';
   //   {
   //     provide: APP_INTERCEPTOR,
   //     useClass: ResponseInterceptor, 
-  //   },
+  //   }
   // ],
 })
 export class CoreModule {}
