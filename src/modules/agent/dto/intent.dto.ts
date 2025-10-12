@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const IntentSchema = z.object({
   intent: z.enum(['create_transaction', 'list_transactions', 'update_transaction', 'delete_transaction', 'unknown']),
-  confidence: z.number().min(0).max(1),
+  confidence: z.coerce.number().min(0).max(1).default(0.5),
   entities: z.object({
     description: z.string().optional(),
     amount: z.number().optional(),

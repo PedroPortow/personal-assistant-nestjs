@@ -9,8 +9,9 @@ export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Post('message')
-  async sendMessage(@Request() req: any, @Body() dto: { message: string }) {
+  async sendMessage(@Request() req: any, @Body() dto: { text: string }) {
     const userId = Types.ObjectId.createFromHexString(req.user.userId)
-    return this.chatService.processMessage(userId, dto.message)
+
+    return this.chatService.processMessage(userId, dto.text)
   }
 }
