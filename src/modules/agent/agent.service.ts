@@ -1,6 +1,6 @@
 import { Injectable, Inject } from '@nestjs/common'
 import { TransactionService } from '../transaction/transaction.service'
-import type { LLMProvider } from '../llm/interfaces/llm-provider.interface'
+import type { LLMProvider } from './interfaces/llm-provider.interface'
 import { IntentDto, IntentSchema } from './dto'
 import { Types } from 'mongoose'
 import { CreateTransactionDto } from '../transaction/dto'
@@ -24,9 +24,7 @@ export class AgentService {
   }
 
   async processMessage(userId: Types.ObjectId, message: string): Promise<any> {
-    console.log('message =>', message)
     const intent = await this.detectIntent(message)
-    console.log('intent =>', intent)
     
     const handler = this.intentHandlers[intent.intent]
     
